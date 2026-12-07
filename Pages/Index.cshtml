@@ -1,0 +1,103 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Capstone Project - Security And Authentication Demo";
+}
+
+@if (TempData["Error"] != null)
+{
+    <div style="color:red">
+        @TempData["Error"]
+    </div>
+}
+else if (TempData["Success"] != null)
+{
+    <div style="color:green">
+        @TempData["Success"]
+    </div>
+}
+
+<!-- Create User -->
+<h2>Create User</h2>
+<form method="post" asp-page-handler="Register">
+    <label for="regUsername" style="margin:5px;">Username:</label>
+    <input type="text" id="regUsername" name="Username" style="margin:5px;" />
+
+    <br />
+
+    <label for="regEmail" style="margin:5px;">Email:</label>
+    <input type="email" id="regEmail" name="Email" style="margin:5px;" />
+
+    <br />
+
+    <label for="regPassword" style="margin:5px;">Password:</label>
+    <input type="password" id="regPassword" name="Password" style="margin:5px;" />
+
+    <br />
+    <p style="margin:5px;">For demonstration.  Users should not be able to select an admin role if this were a real-world application</p>
+    <br/>
+    <label for="regRole" style="margin:5px;">Role:</label>
+    <select id="regRole" name="Role" style="margin:5px;">
+        <option value="User">User</option>
+        <option value="Admin">Admin</option>
+    </select>
+
+    <br />
+    <button type="submit" style="margin:5px;">Register</button>
+</form>
+
+<hr />
+
+
+<!--Login-->
+<h2>Login</h2>
+<form method="post" asp-page-handler="Login">
+    <label for="loginUsername" style="margin:5px;">Username:</label>
+    <input type="text" id="loginUsername" name="LoginUsername" style="margin:5px;" />
+
+    <br />
+
+    <label for="loginPassword" style="margin:5px;">Password:</label>
+    <input type="password" id="loginPassword" name="LoginPassword" style="margin:5px;" />
+
+    <br />
+
+    <button type="submit" style="margin:5px;" >Login</button>
+</form>
+
+<hr />
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <form method="post" asp-page-handler="Logout" style="margin:5px;">
+        <button type="submit" style="margin:5px;">Logout</button>
+    </form>
+
+    <hr />
+}
+
+@if (User.IsInRole("Admin"))
+{
+    <!--Search for user or email-->
+    <h2>Search User</h2>
+    @if (!string.IsNullOrWhiteSpace(Model.FoundUsername) && !string.IsNullOrWhiteSpace(Model.FoundEmail))
+    {
+        <h3 style="margin:5px;">Search Result</h3>
+
+        <p style="margin:5px;">Username: @Model.FoundUsername</p>
+        <p style="margin:5px;">Email: @Model.FoundEmail</p>
+    }
+    <form method="post" asp-page-handler="Search">
+        <label for="searchText" style="margin:5px;">
+            Username or Email:
+        </label>
+
+        <input type="text"
+               id="searchText"
+               name="SearchText" style="margin:5px;" />
+
+        <br />
+
+        <button type="submit" style="margin:5px;">Search</button>
+    </form>
+}
